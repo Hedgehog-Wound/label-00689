@@ -96,6 +96,11 @@ const App = {
             ExportManager.exportToWord();
         });
 
+        // 导出PNG按钮
+        document.getElementById('btnExportPNG')?.addEventListener('click', () => {
+            ExportManager.exportToPNG();
+        });
+
         // 页面关闭前保存
         window.addEventListener('beforeunload', (e) => {
             this.autoSave();
