@@ -92,8 +92,13 @@ const App = {
         });
 
         // 导出按钮
-        document.getElementById('btnExport')?.addEventListener('click', () => {
+        document.getElementById('btnExportWord')?.addEventListener('click', () => {
             ExportManager.exportToWord();
+        });
+        
+        // 导出PNG按钮
+        document.getElementById('btnExportPNG')?.addEventListener('click', () => {
+            ExportManager.exportToPNG();
         });
 
         // 页面关闭前保存
