@@ -526,6 +526,41 @@ const ExportManager = {
     },
 
     /**
+     * 导出为PNG图片
+     */
+    async exportToPNG() {
+        try {
+            Utils.showToast('PNG生成中...', 'info');
+            const projectName = document.getElementById('projectName').value || '网络布线方案';
+            const canvasImage = await CanvasManager.getCanvasImage();
+
+            // 将dataURL转换为Blob并下载
+            const blob = this.dataURLtoBlob(canvasImage);
+            Utils.downloadFile(blob, `${projectName}_${this.getDateString()}.png`);
+            
+            Utils.showToast('PNG图片已导出', 'success');
+        } catch (error) {
+            console.error('导出PNG错误:', error);
+            Utils.showToast('导出PNG失败，请重试', 'error');
+        }
+    },
+
+    /**
+     * DataURL转Blob
+     */
+    dataURLtoBlob(dataURL) {
+        const arr = dataURL.split(',');
+        const mime = arr[0].match(/:(.*?);/)[1];
+        const bstr = atob(arr[1]);
+        let n = bstr.length;
+        const u8arr = new Uint8Array(n);
+        while (n--) {
+            u8arr[n] = bstr.charCodeAt(n);
+        }
+        return new Blob([u8arr], { type: mime });
+    },
+
+    /**
      * 导入项目JSON
      */
     importProjectJSON(file) {
