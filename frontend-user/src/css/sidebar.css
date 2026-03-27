@@ -1,0 +1,310 @@
+/* 侧边栏样式 */
+
+.sidebar {
+    width: var(--sidebar-width);
+    min-width: 200px;
+    height: 100%;
+    min-height: 0;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    flex-shrink: 0;
+    overscroll-behavior-y: contain;
+}
+
+/* 侧栏滚动条在内容多时更易识别 */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* 侧边栏区块：不收缩，内容过多时由 .sidebar 整体滚动 */
+.sidebar-section {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-section:last-child {
+    border-bottom: none;
+}
+
+/* 区块头部 */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.section-header svg {
+    width: 18px;
+    height: 18px;
+    color: var(--primary-color);
+    flex-shrink: 0;
+}
+
+.section-header h3 {
+    flex: 1;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* 绘图工具网格 */
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm);
+}
+
+/* 工具按钮 */
+.tool-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.tool-btn svg {
+    width: 20px;
+    height: 20px;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+}
+
+.tool-btn span {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+}
+
+.tool-btn:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--border-color);
+}
+
+.tool-btn:hover svg,
+.tool-btn:hover span {
+    color: var(--text-primary);
+}
+
+.tool-btn.active {
+    background: var(--primary-light);
+    border-color: var(--primary-color);
+}
+
+.tool-btn.active svg,
+.tool-btn.active span {
+    color: var(--primary-color);
+}
+
+/* 设备列表 */
+.device-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--spacing-sm);
+    max-height: 300px;
+}
+
+/* 设备项 */
+.device-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    margin-bottom: var(--spacing-xs);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    cursor: grab;
+    transition: all var(--transition-fast);
+    user-select: none;
+}
+
+.device-item:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.device-item:active {
+    cursor: grabbing;
+}
+
+.device-item.dragging {
+    opacity: 0.5;
+    box-shadow: var(--shadow-md);
+}
+
+/* 设备图标 */
+.device-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--primary-light);
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+}
+
+.device-icon svg {
+    width: 20px;
+    height: 20px;
+    color: var(--primary-color);
+}
+
+/* 设备信息 */
+.device-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.device-name {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.device-price {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+}
+
+.device-price strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* 设备操作 */
+.device-actions {
+    display: flex;
+    gap: var(--spacing-xs);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.device-item:hover .device-actions {
+    opacity: 1;
+}
+
+.device-actions .btn-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.device-actions .btn-icon svg {
+    width: 14px;
+    height: 14px;
+}
+
+.device-actions .btn-icon:hover {
+    color: var(--danger-color);
+    background: var(--danger-light);
+}
+
+.device-actions .btn-icon.edit:hover {
+    color: var(--primary-color);
+    background: var(--primary-light);
+}
+
+/* 设备空状态 */
+.device-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.device-empty svg {
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.5;
+}
+
+.device-empty p {
+    font-size: var(--font-size-sm);
+}
+
+/* 设置组 */
+.settings-group {
+    padding: var(--spacing-md);
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-md);
+}
+
+.setting-item:last-child {
+    margin-bottom: 0;
+}
+
+.setting-item label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.setting-item select {
+    width: 100px;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+}
+
+.setting-item-with-hint {
+    flex-wrap: wrap;
+}
+
+.setting-hint {
+    width: 100%;
+    flex-basis: 100%;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    margin-top: var(--spacing-xs);
+}
+
+/* 分隔线 */
+.sidebar-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: var(--spacing-sm) 0;
+}

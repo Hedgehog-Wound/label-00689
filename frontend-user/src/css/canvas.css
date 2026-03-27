@@ -1,0 +1,424 @@
+/* 画布区域样式 */
+
+.canvas-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--bg-tertiary);
+}
+
+/* 画布包装器：右下预留空间，避免比例尺/缩放控件遮挡绘图内容 */
+.canvas-wrapper {
+    flex: 1;
+    position: relative;
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+    margin: var(--spacing-md);
+    margin-bottom: 52px;
+    background: var(--canvas-bg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    overscroll-behavior: contain;
+}
+
+/* 画布滚动条：内容多时可见 */
+.canvas-wrapper::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.canvas-wrapper::-webkit-scrollbar-track {
+    background: var(--bg-tertiary);
+    border-radius: 0 0 var(--radius-sm) 0;
+}
+
+.canvas-wrapper::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 5px;
+}
+
+.canvas-wrapper::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+.canvas-wrapper::-webkit-scrollbar-corner {
+    background: var(--bg-tertiary);
+}
+
+/* 主画布 */
+#mainCanvas {
+    display: block;
+    position: relative;
+    cursor: crosshair;
+}
+
+/* 标尺 */
+.ruler {
+    position: absolute;
+    background: var(--ruler-bg);
+    z-index: 10;
+    user-select: none;
+}
+
+.ruler-horizontal {
+    top: 0;
+    left: 30px;
+    right: 0;
+    height: 30px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.ruler-vertical {
+    top: 30px;
+    left: 0;
+    bottom: 0;
+    width: 30px;
+    border-right: 1px solid var(--border-color);
+}
+
+.ruler-mark {
+    position: absolute;
+    font-size: 10px;
+    color: var(--ruler-text);
+}
+
+.ruler-horizontal .ruler-mark {
+    bottom: 2px;
+    transform: translateX(-50%);
+}
+
+.ruler-vertical .ruler-mark {
+    right: 4px;
+    transform: translateY(-50%);
+    writing-mode: vertical-lr;
+    text-orientation: mixed;
+}
+
+.ruler-tick {
+    position: absolute;
+    background: var(--border-color);
+}
+
+.ruler-horizontal .ruler-tick {
+    bottom: 0;
+    width: 1px;
+}
+
+.ruler-vertical .ruler-tick {
+    right: 0;
+    height: 1px;
+}
+
+.ruler-tick.major {
+    background: var(--secondary-color);
+}
+
+.ruler-horizontal .ruler-tick.major {
+    height: 12px;
+}
+
+.ruler-horizontal .ruler-tick.minor {
+    height: 6px;
+}
+
+.ruler-vertical .ruler-tick.major {
+    width: 12px;
+}
+
+.ruler-vertical .ruler-tick.minor {
+    width: 6px;
+}
+
+/* 设备层 */
+.device-layer {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* 放置的设备 */
+.placed-device {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: move;
+    pointer-events: auto;
+    user-select: none;
+    transition: transform var(--transition-fast);
+    z-index: 1;
+}
+
+.placed-device:hover {
+    z-index: 10;
+}
+
+.placed-device.selected {
+    z-index: 20;
+}
+
+.placed-device-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: white;
+    border: 2px solid var(--primary-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-fast);
+}
+
+.placed-device-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.placed-device:hover .placed-device-icon {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-lg);
+}
+
+.placed-device.selected .placed-device-icon {
+    border-color: var(--danger-color);
+    box-shadow: 0 0 0 3px var(--danger-light);
+}
+
+.placed-device-label {
+    margin-top: var(--spacing-xs);
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+}
+
+/* 设备删除按钮 */
+.placed-device-delete {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--danger-color);
+    color: white;
+    border: 2px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0;
+    transition: all var(--transition-fast);
+}
+
+.placed-device-delete svg {
+    width: 12px;
+    height: 12px;
+}
+
+.placed-device:hover .placed-device-delete,
+.placed-device.selected .placed-device-delete {
+    opacity: 1;
+}
+
+.placed-device-delete:hover {
+    transform: scale(1.2);
+}
+
+/* 比例尺指示器：固定在左下，位于画布预留区内，不遮挡绘图区 */
+.scale-indicator {
+    position: absolute;
+    bottom: 0;
+    left: max(var(--spacing-md), 10px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    z-index: 30;
+    pointer-events: auto;
+}
+
+.scale-bar {
+    width: 100px;
+    height: 6px;
+    background: linear-gradient(90deg, 
+        var(--text-primary) 0%, var(--text-primary) 50%, 
+        var(--bg-secondary) 50%, var(--bg-secondary) 100%);
+    background-size: 20px 6px;
+    border: 1px solid var(--text-primary);
+    border-radius: 2px;
+}
+
+.scale-text {
+    margin-top: var(--spacing-xs);
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* 缩放控制：固定在右下预留区内，不遮挡绘图区 */
+.zoom-controls {
+    position: absolute;
+    bottom: 0;
+    right: max(var(--spacing-md), 10px);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs);
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    z-index: 30;
+    pointer-events: auto;
+}
+
+.zoom-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.zoom-btn svg {
+    width: 18px;
+    height: 18px;
+    color: var(--text-secondary);
+}
+
+.zoom-btn:hover {
+    background: var(--bg-tertiary);
+}
+
+.zoom-btn:hover svg {
+    color: var(--text-primary);
+}
+
+.zoom-level {
+    min-width: 50px;
+    text-align: center;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* 拖放提示 */
+.drop-hint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: var(--spacing-lg);
+    text-align: center;
+    color: var(--text-muted);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.canvas-wrapper.drag-over .drop-hint {
+    opacity: 1;
+}
+
+.drop-hint svg {
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--spacing-md);
+}
+
+.drop-hint p {
+    font-size: var(--font-size-lg);
+}
+
+/* 画布网格样式 */
+.canvas-wrapper.show-grid {
+    background-image: 
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-position: 30px 30px;
+}
+
+/* 绘制预览 */
+.drawing-preview {
+    position: absolute;
+    pointer-events: none;
+    z-index: 15;
+}
+
+/* 选择框 */
+.selection-box {
+    position: absolute;
+    border: 2px dashed var(--primary-color);
+    background: rgba(74, 144, 217, 0.1);
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* 右键菜单 */
+.context-menu {
+    position: fixed;
+    min-width: 150px;
+    padding: var(--spacing-xs) 0;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+}
+
+.context-menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.context-menu-item:hover {
+    background: var(--bg-tertiary);
+}
+
+.context-menu-item svg {
+    width: 16px;
+    height: 16px;
+    color: var(--text-secondary);
+}
+
+.context-menu-item.danger {
+    color: var(--danger-color);
+}
+
+.context-menu-item.danger svg {
+    color: var(--danger-color);
+}
+
+.context-menu-divider {
+    height: 1px;
+    margin: var(--spacing-xs) 0;
+    background: var(--border-color);
+}

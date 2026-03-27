@@ -1,0 +1,147 @@
+/* 底部统计栏样式 */
+
+.app-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    min-height: var(--footer-height);
+    height: var(--footer-height);
+    padding: 0 var(--spacing-md);
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    z-index: 100;
+}
+
+.footer-left,
+.footer-center,
+.footer-right {
+    display: flex;
+    align-items: center;
+}
+
+.footer-left {
+    gap: var(--spacing-md);
+}
+
+.footer-center {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    padding: 0 var(--spacing-lg);
+    overflow: hidden;
+}
+
+.footer-right {
+    gap: var(--spacing-md);
+}
+
+/* 统计项 */
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.stat-item svg {
+    width: 18px;
+    height: 18px;
+    color: var(--text-muted);
+}
+
+.stat-item strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* 分隔线 */
+.stat-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border-color);
+}
+
+/* 设备汇总 */
+.device-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    overflow-x: auto;
+    max-width: 100%;
+    padding: var(--spacing-xs) 0;
+}
+
+.device-summary::-webkit-scrollbar {
+    height: 4px;
+}
+
+.device-summary-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+    font-size: var(--font-size-xs);
+}
+
+.device-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-sm);
+}
+
+.device-summary-icon svg {
+    width: 14px;
+    height: 14px;
+}
+
+.device-summary-name {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.device-summary-count {
+    color: var(--text-secondary);
+}
+
+.device-summary-price {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* 总费用 */
+.total-cost {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: linear-gradient(135deg, var(--primary-light) 0%, rgba(74, 144, 217, 0.15) 100%);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--primary-color);
+}
+
+.cost-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.cost-value {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* 空状态 */
+.footer-empty {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    font-style: italic;
+}
