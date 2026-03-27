@@ -42,6 +42,34 @@ const ExportManager = {
     },
 
     /**
+     * 导出为PNG图片
+     */
+    async exportToPNG() {
+        try {
+            Utils.showToast('图片生成中...', 'info');
+            const projectName = document.getElementById('projectName').value || '网络布线方案';
+            const canvasImage = await CanvasManager.getCanvasImage();
+            
+            // 将base64转换为Blob
+            const byteString = atob(canvasImage.split(',')[1]);
+            const mimeString = canvasImage.split(',')[0].split(':')[1].split(';')[0];
+            const ab = new ArrayBuffer(byteString.length);
+            const ia = new Uint8Array(ab);
+            for (let i = 0; i < byteString.length; i++) {
+                ia[i] = byteString.charCodeAt(i);
+            }
+            const blob = new Blob([ab], { type: mimeString });
+            
+            // 下载文件
+            Utils.downloadFile(blob, `${projectName}_${this.getDateString()}.png`);
+            Utils.showToast('方案已导出为PNG格式', 'success');
+        } catch (error) {
+            console.error('PNG导出错误:', error);
+            Utils.showToast('PNG导出失败，请重试', 'error');
+        }
+    },
+
+    /**
      * 创建DOCX文档
      */
     createDocxDocument(projectName, statistics, imageData) {
